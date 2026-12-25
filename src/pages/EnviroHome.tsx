@@ -1,202 +1,60 @@
-import CategoryHero from '@/components/CategoryHero';
-import CategoryMission from '@/components/CategoryMission';
-import CategoryClients from '@/components/CategoryClients';
-import ServicePage from '@/components/ServicePage';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import wipro from "@/assets/EnviroClients/wipro.webp";
-import novo from "@/assets/EnviroClients/novo.jpg";
-import uniwin from "@/assets/EnviroClients/uniwin.png";
-import uniliver from "@/assets/EnviroClients/uniliver.webp";
+import enviroHero from '@/assets/economic-enviro.jpg';
+import { DivisionPage } from '@/components/DivisionPage';
+import { enviroDivision } from '@/data/divisions';
+import { usePageMeta } from '@/hooks/use-page-meta';
 
-const EnviroHome = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const clients = [
-  { name: 'Wipro', logo: wipro },
-  { name: 'Healing Pharma', logo: 'https://res.cloudinary.com/dxqsygmg1/image/upload/v1750102293/Healing_Pharma_axczvr.webp' },
-  { name: "Novo Medi", logo: 'https://res.cloudinary.com/dxqsygmg1/image/upload/v1750102296/Novo_Medi_sciences_p_ltd_airi63.png' },
-  { name: "Uniwin", logo: uniwin }
-];
-
-  const services = [
-  {
-    title: 'Waste Management',
-    description: 'End-to-end waste management services across India with certified destruction and regulatory compliance.',
-    features: [
-      'Pan-India pickup and disposal',
-      'Recycling and destruction of expired/damaged goods',
-      'Hazardous waste handling',
-      'Regulatory and compliance documentation',
-      'Single source implementation'
-    ],
-    icon: '🗑️',
-    image: 'https://res.cloudinary.com/dxqsygmg1/image/upload/v1750231965/combined-image-2025-06-18T07-32-29-288Z_uehndp.png'
-  },
-  {
-    title: 'Site Assessment',
-    description: 'Thorough site assessments to ensure safe and compliant waste handling procedures.',
-    features: [
-      'Site surveys and risk identification',
-      'Environmental safety evaluations',
-      'Waste flow planning and logistics',
-      'Compliance audits',
-      'Customized action plans'
-    ],
-    icon: '📍',
-    image: 'https://wallpapers.com/images/hd/warehouse-pictures-1920-x-1080-v2i20gqoekxqoikl.jpg'
-  },
-  {
-    title: 'Climate Solutions',
-    description: 'Strategies that support carbon footprint reduction and eco-efficiency.',
-    features: [
-      'Carbon reduction strategies',
-      'Green logistics integration',
-      'Sustainability awareness training',
-      'Eco-efficiency planning',
-      'Climate-conscious waste methods'
-    ],
-    icon: '🌍',
-    image: 'https://cdn.pixabay.com/photo/2020/01/15/09/13/co2-4767388_1280.jpg'
-  },
-  {
-  title: 'Certified Destruction Services',
-  description: 'Secure and compliant destruction and disposal of expired, damaged, or regulated goods across India.',
-  features: [
-    'Certificate of Destruction/Disposal',
-    'Compliance with government regulations',
-    'Destruction of pharmaceutical and FMCG products',
-    'Trained and certified operational workforce',
-    'End-to-end secure chain of custody'
-  ],
-  icon: '✅',
-  image: 'https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZmFjdG9yeXxlbnwwfHwwfHx8MA%3D%3D'
-}
-];
-
-  const title = "ECONOMIC ENVIRO SOLUTIONS PVT LTD";
-const subtitle = "Eco-Friendly Waste Management for a Healthier World";
-const description = "We provide clean, efficient, and compliant waste management solutions to leading pharmaceutical, FMCG, cosmetics, and personal care companies across India. Our Pan-India presence and logistics integration ensure seamless operations and certified destruction services.";
-  const mission = "To lead India's waste management sector through eco-friendly, regulation-compliant destruction and logistics solutions. We are committed to reducing environmental impact for our clients through reliable service, strict safety standards, and a customer-first approach.";
-const features = [
-  "Pan-India Waste Collection & Disposal",
-  "Site Assessment and Remediation",
-  "Certified Destruction of Expired/Damaged Goods",
-  "Carbon Footprint Reduction Strategies",
-  "Logistics-Integrated Waste Management",
-  "Hazardous Waste Handling",
-  "Eco-Friendly Waste Practices",
-  "Single Source Process Implementation",
-  "Regulatory Compliance",
-  "Workforce Trained in Safety Standards"
-];
-
-  const bgGradient="from-green-600 to-green-800"
-  const textColor="text-green-50"
-  const servicesLink = "#services";
-  const accentColor = bgGradient.includes('red')
-    ? 'text-red-600'
-    : bgGradient.includes('blue')
-    ? 'text-blue-600'
-    : 'text-green-600';
-
-  return (
-    <div className="min-h-screen pt-16">
-      {/* Parallax Hero Section */}
-      <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden min-h-[60vh] flex items-center">
-        {/* Parallax Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: 'url(https://cdn.pixabay.com/photo/2023/07/06/18/12/recycled-8111001_1280.jpg)',
-            transform: `translateY(${scrollY * 0.5}px)`,
-            willChange: 'transform',
-          }}
-        />
-        
-        {/* Green Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-green-800/60 to-green-500/40" />
-        
-        {/* Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <Link
-              to="/"
-              className="inline-flex items-center text-green-50/80 hover:text-green-50 mb-4 sm:mb-6 transition-colors text-sm sm:text-base"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Economic Group
-            </Link>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-green-50 mb-4 sm:mb-6 px-2">
-              {title}
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-green-50/90 mb-6 sm:mb-8 max-w-3xl mx-auto px-4">
-              {subtitle}
-            </p>
-            <p className="text-base sm:text-lg text-green-50/80 mb-6 sm:mb-8 max-w-4xl mx-auto px-4">
-              {description}
-            </p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center px-4"
-            >
-              <a href={servicesLink}>
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="text-base sm:text-lg px-6 sm:px-8 py-3 w-full sm:w-auto"
-                >
-                  Explore Services
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </a>
-              <Link to="/contact">
-                <Button
-                  size="lg"
-                  className="text-base sm:text-lg px-6 sm:px-8 py-3 bg-white text-green-600 hover:bg-gray-100 hover:text-green-700 w-full sm:w-auto"
-                >
-                  Contact Us
-                </Button>
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      <CategoryMission
-        mission={mission}
-        features={features}
-        accentColor={accentColor}
-      />
-      
-      <div id="services" className="scroll-mt-20">
-        <ServicePage
-          bgGradient="from-red-600 to-red-800"
-          textColor="text-red-50"
-          services={services}
-        />
+const EnviroVideoSection = () => (
+  <section className="section bg-primary text-white">
+    <div className="site-container">
+      <div className="mx-auto max-w-3xl text-center">
+        <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-gold">
+          See Us In Action
+        </span>
+        <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
+          Economic Enviro Solutions in Motion
+        </h2>
+        <p className="mt-4 leading-7 text-white/80">
+          Take a closer look at our compliant waste management, certified destruction, and
+          eco-friendly recycling operations across India.
+        </p>
       </div>
 
-      <CategoryClients clients={clients} />
+      <div className="mx-auto mt-10 max-w-4xl">
+        <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl ring-2 ring-gold/60">
+          <video
+            src="/videos/enviro-showcase.mp4"
+            poster={enviroHero}
+            controls
+            playsInline
+            preload="metadata"
+            className="aspect-video w-full object-contain bg-black"
+          >
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+      </div>
     </div>
+  </section>
+);
+
+const EnviroHome = () => {
+  usePageMeta({
+    title: enviroDivision.metaTitle,
+    description: enviroDivision.metaDescription,
+  });
+
+  return (
+    <DivisionPage
+      title={enviroDivision.title}
+      subtitle={enviroDivision.subtitle}
+      description={enviroDivision.description}
+      mission={enviroDivision.mission}
+      heroImage={enviroHero}
+      features={enviroDivision.features}
+      services={enviroDivision.services}
+      clients={enviroDivision.clients}
+      extraSection={<EnviroVideoSection />}
+    />
   );
 };
 

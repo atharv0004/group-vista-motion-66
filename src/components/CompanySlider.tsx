@@ -1,6 +1,4 @@
-
 import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
 import { useEffect, useState } from 'react';
 
 interface Client {
@@ -12,90 +10,99 @@ interface CompanySliderProps {
   clients: Client[];
 }
 
+const getFallbackImage = (companyName: string) => {
+  const initials = companyName
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => word.charAt(0))
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120"><rect width="200" height="120" rx="4" fill="#134e31"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="700">${initials}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+};
+
 const CompanySlider = ({ clients }: CompanySliderProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [imageErrors, setImageErrors] = useState<{[key: string]: boolean}>({});
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   const itemsPerPage = 4;
+  const pageCount = Math.max(1, Math.ceil(clients.length / itemsPerPage));
 
   useEffect(() => {
+    if (pageCount <= 1) return;
+
     const timer = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % Math.ceil(clients.length / itemsPerPage));
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % pageCount);
     }, 4000);
 
     return () => clearInterval(timer);
-  }, [clients.length]);
+  }, [pageCount]);
 
-  const visibleClients = clients.slice(currentIndex * itemsPerPage, (currentIndex + 1) * itemsPerPage);
+  const visibleClients = clients.slice(
+    currentIndex * itemsPerPage,
+    (currentIndex + 1) * itemsPerPage
+  );
 
-  // Function to get fallback image based on company name
-  const getFallbackImage = (companyName: string) => {
-    const initials = companyName.split(' ').map(word => word.charAt(0)).join('').toUpperCase().slice(0, 2);
-    return `https://via.placeholder.com/200x120/4f46e5/ffffff?text=${encodeURIComponent(initials)}`;
-  };
-
-  const handleImageError = (clientLogo: string, clientName: string) => {
-    console.error(`Failed to load image: ${clientLogo} for client: ${clientName}`);
-    setImageErrors(prev => ({ ...prev, [clientLogo]: true }));
-  };
-
-  const handleImageLoad = (clientLogo: string, clientName: string) => {
-    console.log(`Successfully loaded image: ${clientLogo} for client: ${clientName}`);
+  const handleImageError = (clientLogo: string) => {
+    setImageErrors((prev) => ({ ...prev, [clientLogo]: true }));
   };
 
   return (
     <div className="relative overflow-hidden">
       <motion.div
         key={currentIndex}
-        initial={{ opacity: 0, x: 100 }}
+        initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -100 }}
-        transition={{ duration: 0.8 }}
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4"
+        transition={{ duration: 0.5 }}
+        className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
       >
-        {visibleClients.map((client, index) => (
-          <motion.div
-            key={`${currentIndex}-${index}`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            whileHover={{ y: -5 }}
-            className="group"
+        {visibleClients.map((client) => (
+          <div
+            key={`${currentIndex}-${client.name}`}
+            className="flex flex-col items-center justify-between bg-background p-6 text-center"
           >
-            <Card className="h-full border border-gray-300 shadow-xl hover:shadow-xxl transition-all duration-300">
-              <CardContent className="p-6 text-center">
-                <div className='flex items-center justify-center mb-4 min-h-[120px]'>
-                  <img
-                    src={imageErrors[client.logo] ? getFallbackImage(client.name) : client.logo}
-                    alt={client.name}
-                    className="max-w-[200px] min-w-[200px] max-h-[120px] object-contain rounded-lg"
-                    style={{ 
-                      filter: 'brightness(1.1) contrast(1.1)',
-                      backgroundColor: '#f8fafc'
-                    }}
-                    onError={() => handleImageError(client.logo, client.name)}
-                    onLoad={() => handleImageLoad(client.logo, client.name)}
-                  />
-                </div>
-                <h3 className="text-base font-semibold text-foreground">{client.name}</h3>
-              </CardContent>
-            </Card>
-          </motion.div>
+            <div className="mb-4 flex min-h-[110px] w-full items-center justify-center rounded-sm bg-white p-4">
+              <img
+                src={
+                  !client.logo || imageErrors[client.logo]
+                    ? getFallbackImage(client.name)
+                    : client.logo
+                }
+                alt={client.name}
+                loading="lazy"
+                className="max-h-[90px] w-full max-w-[180px] object-contain"
+                onError={() => client.logo && handleImageError(client.logo)}
+              />
+            </div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              {client.name}
+            </h3>
+          </div>
         ))}
       </motion.div>
 
-      {/* Pagination dots */}
-      <div className="flex justify-center mt-6 space-x-2">
-        {Array.from({ length: Math.ceil(clients.length / itemsPerPage) }).map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`w-3 h-3 rounded-full transition-colors ${
-              index === currentIndex ? 'bg-primary' : 'bg-gray-400'
-            }`}
-          />
-        ))}
-      </div>
+      {pageCount > 1 && (
+        <div
+          className="mt-8 flex justify-center gap-2.5"
+          role="tablist"
+          aria-label="Client logos pagination"
+        >
+          {Array.from({ length: pageCount }).map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => setCurrentIndex(index)}
+              aria-label={`Show clients page ${index + 1} of ${pageCount}`}
+              aria-current={index === currentIndex ? 'true' : undefined}
+              className={`h-2.5 transition-all ${
+                index === currentIndex ? 'w-8 bg-primary' : 'w-2.5 bg-border hover:bg-gold'
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

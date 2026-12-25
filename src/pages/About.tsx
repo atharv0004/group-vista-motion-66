@@ -1,9 +1,10 @@
-import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, Users, Globe, Award, Target, Eye, Heart } from 'lucide-react';
-import { useState } from 'react';
-import IndiaMap from "../components/IndiaMap.jsx"
+import { Eye, Globe, Heart, Target, Users } from 'lucide-react';
+import image from '@/assets/economic-enterprises.jpg';
+import sainathTatewarImg from '@/assets/founders/sainath-tatewar.jpg';
+import pramodKadamImg from '@/assets/founders/pramod-kadam.jpg';
+import { ContactBand, PageIntro } from '@/components/SiteShell';
+import IndiaMap from '@/components/IndiaMap';
+import { usePageMeta } from '@/hooks/use-page-meta';
 
 interface CoFounder {
   id: number;
@@ -14,222 +15,170 @@ interface CoFounder {
   expertise: string;
 }
 
-const About = () => {
-  const [coFounders] = useState<CoFounder[]>([
-    {
-      id: 1,
-      name: 'Mr Sainath Tatewar',
-      position: 'Founder & Director - Economic Group',
-      image: 'https://res.cloudinary.com/dxqsygmg1/image/upload/v1750096315/1b497514-0d6e-4ce2-a746-1d06f5222b73.png',
-      education: 'PGDBA - Supply Chain & Operations.',
-      expertise: '25+ years of experience in Supply Chain & Business strategy.'
-    },
-    {
-      id: 2,
-      name: 'Mr Pramod Kadam',
-      position: 'Founder & Director - Economic Group',
-      image: 'https://res.cloudinary.com/dxqsygmg1/image/upload/v1750073564/crop_pramod_lh3frj.jpg',
-      education: 'ICWA',
-      expertise: '30+ years of experience in Finance , Business strategy and Control.'
-    },
-  ]);
+const coFounders: CoFounder[] = [
+  {
+    id: 1,
+    name: 'Mr Sainath Tatewar',
+    position: 'Founder & Director - Economic Group',
+    image: sainathTatewarImg,
+    education: 'PGDBA - Supply Chain & Operations.',
+    expertise: '25+ years of experience in Supply Chain & Business strategy.',
+  },
+  {
+    id: 2,
+    name: 'Mr Pramod Kadam',
+    position: 'Founder & Director - Economic Group',
+    image: pramodKadamImg,
+    education: 'ICWA',
+    expertise: '30+ years of experience in Finance, Business strategy and Control.',
+  },
+];
 
-  const values = [
-    {
-      icon: Target,
-      title: 'Excellence',
-      description: 'We strive for excellence in everything we do, delivering superior quality and exceeding expectations.'
-    },
-    {
-      icon: Heart,
-      title: 'Integrity',
-      description: 'Honesty and transparency guide our relationships with clients, partners, and team members.'
-    },
-    {
-      icon: Users,
-      title: 'Collaboration',
-      description: 'We believe in the power of teamwork and building strong partnerships for mutual success.'
-    },
-    {
-      icon: Globe,
-      title: 'Innovation',
-      description: 'Continuous improvement and innovative solutions drive our approach to solving complex challenges.'
-    }
-  ];
+const values = [
+  {
+    icon: Target,
+    title: 'Excellence',
+    description:
+      'We strive for excellence in everything we do, delivering superior quality and exceeding expectations.',
+  },
+  {
+    icon: Heart,
+    title: 'Integrity',
+    description:
+      'Honesty and transparency guide our relationships with clients, partners, and team members.',
+  },
+  {
+    icon: Users,
+    title: 'Collaboration',
+    description:
+      'We believe in the power of teamwork and building strong partnerships for mutual success.',
+  },
+  {
+    icon: Globe,
+    title: 'Innovation',
+    description:
+      'Continuous improvement and innovative solutions drive our approach to solving complex challenges.',
+  },
+];
+
+const About = () => {
+  usePageMeta({
+    title: 'About Us | Economic Group',
+    description:
+      'Pioneering business solutions across Logistics, Enterprises, and Environmental sectors for over 25 years.',
+  });
 
   return (
-    <div className="min-h-screen pt-16">
-      {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-red-600 to-red-800 relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/20" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              ABOUT ECONOMIC GROUP
-            </h1>
-            <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-              Pioneering business solutions across Logistics, Enterprises, and Environmental sectors for over a decade
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
+    <PageIntro
+      eyebrow="About Us"
+      title="ABOUT ECONOMIC GROUP"
+      description="Pioneering business solutions across Logistics, Enterprises, and Environmental sectors for over 25 years."
+      image={image}
+    >
       {/* Mission & Vision */}
-      <section className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <Card className="p-8 h-full border-0 shadow-lg bg-gradient-to-br from-red-50 to-red-100">
-                <CardContent className="p-0">
-                  <div className="flex items-center mb-6">
-                    <Target className="w-12 h-12 text-red-600 mr-4" />
-                    <h2 className="text-3xl font-bold text-foreground">Our Mission</h2>
-                  </div>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
-                    To empower businesses worldwide through innovative logistics solutions, strategic enterprise 
-                    development, and sustainable environmental practices. We are committed to delivering excellence 
-                    while fostering long-term partnerships that drive mutual growth and success.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
+      <section className="section">
+        <div className="site-container">
+          <div className="grid gap-px border border-border bg-border lg:grid-cols-2">
+            <article className="bg-background p-8 md:p-12">
+              <Target className="text-gold" size={32} strokeWidth={1.6} />
+              <h2 className="mt-6 text-3xl font-semibold text-foreground">Our Mission</h2>
+              <p className="mt-4 leading-8 text-muted-foreground">
+                To empower businesses Pan-India through innovative logistics solutions, strategic
+                enterprise development, and sustainable waste management practices. We are committed to
+                delivering excellence while fostering long-term partnerships that drive mutual growth
+                and success.
+              </p>
+            </article>
 
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <Card className="p-8 h-full border-0 shadow-lg bg-gradient-to-br from-green-50 to-green-100">
-                <CardContent className="p-0">
-                  <div className="flex items-center mb-6">
-                    <Eye className="w-12 h-12 text-green-600 mr-4" />
-                    <h2 className="text-3xl font-bold text-foreground">Our Vision</h2>
-                  </div>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
-                    To be the Pan India leader in integrated business solutions, recognized for our innovation, 
-                    sustainability, and unwavering commitment to client success. We envision a future where 
-                    businesses thrive through efficient logistics, strategic growth, and environmental responsibility.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <article className="bg-background p-8 md:p-12">
+              <Eye className="text-gold" size={32} strokeWidth={1.6} />
+              <h2 className="mt-6 text-3xl font-semibold text-foreground">Our Vision</h2>
+              <p className="mt-4 leading-8 text-muted-foreground">
+                To be the Pan India leader in integrated business solutions, recognized for our
+                innovation, sustainability, and unwavering commitment to client success. We envision
+                a future where businesses thrive through efficient logistics, strategic growth, and
+                environmental responsibility.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Co-Founders Section */}
-      <section className="py-20 bg-gradient-to-r from-red-50 to-red-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+      {/* Meet Our Founders */}
+      <section className="section bg-muted">
+        <div className="site-container">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-gold">Leadership</p>
+            <h2 className="mt-5 text-3xl font-semibold text-foreground md:text-4xl">
               Meet Our Founders
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Visionary leaders driving Economic Group's mission to transform Pan India business solutions
+            <p className="mt-4 leading-7 text-muted-foreground">
+              Visionary leaders driving Economic Group&apos;s mission to transform Pan India business
+              solutions.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="flex justify-center flex-wrap gap-12">
-            {coFounders.map((founder, index) => (
-              <motion.div
-                key={founder.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                viewport={{ once: true }}
-              >
-                <Card className="overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-shadow duration-300">
-                  <div className="relative">
-                    <div className="h-72 overflow-hidden">
-                      <img
-                        src={founder.image}
-                        alt={founder.name}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {coFounders.map((founder) => (
+              <article key={founder.id} className="solution-card grid sm:grid-cols-[200px_1fr]">
+                <div className="h-72 sm:h-full overflow-hidden bg-muted">
+                  <img
+                    src={founder.image}
+                    alt={founder.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-6 md:p-8 flex flex-col justify-center">
+                  <h3 className="text-2xl font-semibold text-foreground">{founder.name}</h3>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-wider text-gold">
+                    {founder.position}
+                  </p>
+                  <div className="mt-5 space-y-4 text-sm">
+                    <div>
+                      <strong className="block text-xs font-bold uppercase tracking-wider text-primary">
+                        Education
+                      </strong>
+                      <p className="mt-1 text-muted-foreground">{founder.education}</p>
+                    </div>
+                    <div>
+                      <strong className="block text-xs font-bold uppercase tracking-wider text-primary">
+                        Expertise
+                      </strong>
+                      <p className="mt-1 text-muted-foreground">{founder.expertise}</p>
                     </div>
                   </div>
-                  <CardContent className="p-6">
-                    <div className="space-y-4">
-                      <div className="space-y-1">
-                        <h3 className="text-2xl font-bold text-gray-900">{founder.name}</h3>
-                        <p className="text-base text-red-600 font-medium">{founder.position}</p>
-                      </div>
-                      
-                      <div className="space-y-3 pt-2">
-                        <div>
-                          <strong className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Education</strong>
-                          <p className="mt-1 text-sm text-gray-600">{founder.education}</p>
-                        </div>
-                        <div>
-                          <strong className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Expertise</strong>
-                          <p className="mt-1 text-sm text-gray-600">{founder.expertise}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-20 bg-accent/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+      {/* Core Values */}
+      <section className="section">
+        <div className="site-container">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-gold">What guides us</p>
+            <h2 className="mt-5 text-3xl font-semibold text-foreground md:text-4xl">
               Our Core Values
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              The principles that guide our work and define our character as an organization
+            <p className="mt-4 leading-7 text-muted-foreground">
+              The principles that guide our work and define our character as an organization.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => {
+          <div className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((value) => {
               const Icon = value.icon;
               return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ y: -5 }}
-                  className="group"
-                >
-                  <Card className="h-full border-0 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
-                    <CardContent className="p-8">
-                      <Icon className="w-16 h-16 text-red-600 mx-auto mb-6 group-hover:scale-110 transition-transform duration-300" />
-                      <h3 className="text-xl font-bold text-foreground mb-4">{value.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed">{value.description}</p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+                <article key={value.title} className="bg-background p-7 md:p-8">
+                  <Icon className="text-gold" size={28} strokeWidth={1.6} />
+                  <h3 className="mt-6 text-xl font-semibold text-foreground">{value.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                    {value.description}
+                  </p>
+                </article>
               );
             })}
           </div>
@@ -237,46 +186,32 @@ const About = () => {
       </section>
 
       {/* Network Map Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-blue-100 relative z-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Our Network
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Strategically positioned across India to serve you better with our comprehensive logistics and business solutions
+      <section className="section bg-muted relative z-0">
+        <div className="site-container">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-gold">Pan-India Presence</p>
+            <h2 className="mt-5 text-3xl font-semibold text-foreground md:text-4xl">Our Network</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">
+              Strategically positioned across India to serve you better with our comprehensive
+              logistics and business solutions.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-blue-200 relative z-0"
-          >
-            <div className="p-6 bg-gradient-to-r from-blue-600 to-blue-800">
-              <h3 className="text-xl font-semibold text-white text-center">
+          <div className="mt-10 overflow-hidden border border-border bg-background relative z-0">
+            <div className="bg-primary px-6 py-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-hero">
                 Pan-India Presence
               </h3>
             </div>
-            <div className="p-8">
-              <div className="bg-gradient-to-br from-blue-50 to-white rounded-xl border-2 border-blue-100 overflow-hidden shadow-inner relative z-0">
-                <div className="relative z-0">
-                  <IndiaMap />
-                </div>
-              </div>
+            <div className="p-3 sm:p-6 relative z-0">
+              <IndiaMap />
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
-    </div>
+
+      <ContactBand />
+    </PageIntro>
   );
 };
 

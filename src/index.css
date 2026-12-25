@@ -2,102 +2,234 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --radius: 0.3rem;
+    --background: oklch(0.985 0.006 95);
+    --foreground: oklch(0.22 0.02 155);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.129 0.042 264.695);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.129 0.042 264.695);
+    --primary: oklch(0.33 0.095 157);
+    --primary-foreground: oklch(0.99 0.005 95);
+    --secondary: oklch(0.968 0.007 247.896);
+    --secondary-foreground: oklch(0.208 0.042 265.755);
+    --muted: oklch(0.945 0.013 105);
+    --muted-foreground: oklch(0.48 0.025 155);
+    --accent: oklch(0.72 0.15 85);
+    --accent-foreground: oklch(0.2 0.03 150);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.984 0.003 247.858);
+    --border: oklch(0.88 0.018 105);
+    --input: oklch(0.88 0.018 105);
+    --ring: oklch(0.704 0.04 256.788);
+    --gold: oklch(0.72 0.15 85);
+    --hero: oklch(0.99 0.005 95);
+    --hero-muted: oklch(0.88 0.012 100);
+    --footer-muted: oklch(0.74 0.02 145);
+    --footer-line: oklch(0.42 0.05 157);
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
-    @apply border-border;
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Manrope", sans-serif;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: min(100% - 2rem, 80rem);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    gap: 0.65rem;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .button-gold {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.65rem;
+    justify-content: center;
+    background: var(--gold);
+    color: var(--accent-foreground);
+    padding: 0.8rem 1.3rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .button-outline-light {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.65rem;
+    justify-content: center;
+    border: 1px solid color-mix(in oklab, var(--hero) 45%, transparent);
+    color: var(--hero);
+    padding: 0.8rem 1.3rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .site-footer {
+    background: oklch(0.245 0.065 158);
+    color: var(--hero);
+  }
+
+  .footer-logo {
+    width: min(100%, 11rem);
+    background: #ffffff;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .footer-heading {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--hero);
+  }
+
+  .inner-hero {
+    position: relative;
+    min-height: 32rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--foreground);
+  }
+
+  .inner-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--primary) 92%, transparent),
+      color-mix(in oklab, var(--primary) 34%, transparent)
+    );
+  }
+
+  .home-hero {
+    position: relative;
+    min-height: calc(100vh - 6rem);
+    overflow: hidden;
+    background: var(--foreground);
+  }
+
+  .bg-hero-shade {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--primary) 94%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 76%, transparent) 48%,
+      color-mix(in oklab, var(--foreground) 32%, transparent) 100%
+    );
+  }
+
+  .solution-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  .form-field {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--input);
+    background: var(--background);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.9rem;
+    color: var(--foreground);
+    outline: none;
+  }
+
+  .form-field:focus {
+    border-color: var(--primary);
+  }
+
+  .contact-band {
+    background: var(--primary);
+  }
+
+  .step-number {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+}
+
+@media (hover: hover) {
+  .button-primary:hover,
+  .button-gold:hover {
+    transform: translateY(-2px);
+  }
+
+  .button-primary:hover {
+    background: color-mix(in oklab, var(--primary) 88%, black);
+  }
+
+  .button-outline-light:hover {
+    background: color-mix(in oklab, var(--hero) 12%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
